@@ -50,6 +50,33 @@ import midiaHotmartFire2 from '../assets/hotmart-fire-social-media-2.mp4';
 import midiaHotmartFire3 from '../assets/hotmart-fire-social-media-3.mp4';
 import midiaHotmartFire4 from '../assets/hotmart-fire-social-media-4.mp4';
 
+import midiaBrightLearnCover from '../assets/brightlearn-dados-cover.png';
+import midiaBrightLearn1 from '../assets/brightlearn-dados-1.jpg';
+import midiaBrightLearn2 from '../assets/brightlearn-dados-2.jpg';
+import midiaBrightLearn3 from '../assets/brightlearn-dados-3.jpg';
+import midiaBrightLearn4 from '../assets/brightlearn-dados-4.jpg';
+import midiaBrightLearn5 from '../assets/brightlearn-dados-5.jpg';
+import midiaBrightLearn6 from '../assets/brightlearn-dados-6.jpg';
+import midiaBrightLearn7 from '../assets/brightlearn-dados-7.jpg';
+import midiaBrightLearn8 from '../assets/brightlearn-dados-8.jpg';
+import midiaBrightLearn9 from '../assets/brightlearn-dados-9.jpg';
+
+import midiaFantazeCover from '../assets/fantaze-cover.png';
+import midiaFantaze1 from '../assets/fantaze-1.jpg';
+import midiaFantaze2 from '../assets/fantaze-2.jpg';
+import midiaFantaze3 from '../assets/fantaze-3.jpg';
+import midiaFantaze4 from '../assets/fantaze-4.jpg';
+import midiaFantaze5 from '../assets/fantaze-5.jpg';
+import midiaFantaze6 from '../assets/fantaze-6.jpg';
+import midiaFantaze7 from '../assets/fantaze-7.jpg';
+import midiaFantaze8 from '../assets/fantaze-8.jpg';
+import midiaFantaze9 from '../assets/fantaze-9.jpg';
+import midiaFantaze10 from '../assets/fantaze-10.jpg';
+import midiaFantaze11 from '../assets/fantaze-11.jpg';
+import midiaFantaze12 from '../assets/fantaze-12.jpg';
+import midiaFantaze13 from '../assets/fantaze-13.jpg';
+import midiaFantaze14 from '../assets/fantaze-14.jpg';
+
 
 export const projects = [
   //Transfacil
@@ -194,6 +221,55 @@ export const projects = [
       { valor: 'Digital', texto: 'Pesquisa de mercado, definição de personas e estratégias de marketing digital.' },
     ],
   },
+  // --- FANTAZÊ (projeto acadêmico de branding) ---
+  {
+    id: 'fantaze-restaurante-tematico',
+    title: 'Fantazê: Branding e Experiência de um Restaurante Temático',
+    category: 'Branding & Experiência de Marca',
+    cover: midiaFantazeCover,
+    description: 'Criação completa de marca para o Fantazê, um restaurante temático em que cardápio, decoração, trilha e figurino mudam a cada temporada. Do conceito à identidade visual, site, tour 3D e materiais impressos usados na apresentação final.',
+    year: '2026',
+    links: [
+      { texto: 'Site do Fantazê', url: 'https://fantaze.inspira.dev.br' },
+      { texto: 'Tour 3D do salão', url: 'https://fantaze.inspira.dev.br/tour-3d' },
+    ],
+    gallery: [
+      { media: midiaFantaze1, link: 'https://fantaze.inspira.dev.br' },
+      { media: midiaFantaze2, link: 'https://fantaze.inspira.dev.br/tour-3d' },
+      { media: midiaFantaze3, link: 'https://fantaze.inspira.dev.br' },
+      { media: midiaFantaze4, link: '' },
+      { media: midiaFantaze5, link: 'https://fantaze.inspira.dev.br/tour-3d?ponto=foto' },
+      { media: midiaFantaze6, link: 'https://fantaze.inspira.dev.br/cardapio' },
+      { media: midiaFantaze7, link: 'https://fantaze.inspira.dev.br/passaporte' },
+      { media: midiaFantaze8, link: 'https://fantaze.inspira.dev.br/proximos-temas' },
+      { media: midiaFantaze9, link: '' },
+      { media: midiaFantaze10, link: '' },
+      { media: midiaFantaze11, link: '' },
+      { media: midiaFantaze12, link: 'https://fantaze.inspira.dev.br/quiz' },
+      { media: midiaFantaze13, link: 'https://fantaze.inspira.dev.br/tour-3d' },
+      { media: midiaFantaze14, link: 'https://fantaze.inspira.dev.br/quiz' }
+    ],
+    content: `
+    Projeto desenvolvido em grupo na graduação em Publicidade e Propaganda (UNA): criar do zero a marca de um restaurante e tratá-la como um negócio real, pronto para receber clientes.
+
+    O conceito: o Fantazê é um restaurante temático na Savassi, em Belo Horizonte, onde cada tema fica em cartaz por uma temporada. Cardápio, ambientação, trilha sonora e dress code mudam junto, e o próprio público vota no próximo universo. A temporada de estreia é Bridgerton, com Harry Potter, Stranger Things e Alice no País das Maravilhas na disputa. O slogan resume a proposta: “Entre em um novo mundo à mesa”.
+
+    Identidade visual: logo com uma asa em degradê vermelho, laranja e amarelo, que representa a viagem para outros mundos, e o nome em lettering manuscrito. A paleta quente (vermelho profundo, laranja, coral e pêssego), a tipografia (Fraunces, Nunito e Cormorant Garamond) e um conjunto de grafismos de cinema e mesa foram reunidos em um manual de identidade visual.
+
+    Site: um site responsivo com página da temporada em cartaz, cardápio com fotos e filtros, reservas, votação dos próximos temas, passaporte de carimbos com brindes e um quiz da temporada para jogar ao vivo no salão pelo celular.
+
+    Tour 3D: um passeio virtual pelo salão que muda de decoração conforme o tema, com cantinho da foto, quadros animados e pratos temáticos nas mesas.
+
+    Materiais impressos: cardápio frente e verso com as Recomendações do Chef, passaporte de carimbos, tag-convite “Passe da Temporada”, cartela de adesivos, panfleto no estilo de jornal da Regência (“Gazeta da Sociedade”), cartaz do quiz e QR codes de mesa para o tour, as reservas e o quiz.
+
+    Na apresentação final, montamos a experiência na sala: cardápio impresso, comidinhas da temporada servidas como sugestão do chef, chá nas xícaras, passaporte carimbado e quiz ao vivo valendo pontos.
+  `,
+    results: [
+      { valor: 'Brand', texto: 'Conceito, nome, logo, paleta, tipografia e manual de identidade visual.' },
+      { valor: 'Site + 3D', texto: 'Site responsivo no ar com reservas, votação, passaporte, quiz e tour 3D do salão.' },
+      { valor: '7 peças', texto: 'Cardápio, passaporte, tag-convite, adesivos, panfleto, cartaz do quiz e QR codes.' },
+    ],
+  },
   // --- SEU PROJETO PESSOAL ---
   {
     id: 'nanaths-day',
@@ -329,6 +405,43 @@ export const projects = [
         valor: 'Repertório',
         texto: 'Novas referências, aprendizados e perspectivas para projetos futuros.'
       },
+    ],
+  },
+  // --- BRIGHTLEARN: ANÁLISE DE DADOS ---
+  {
+    id: 'brightlearn-analise-de-dados',
+    title: 'BrightLearn: Do Dado à Decisão',
+    category: 'Análise de Dados & Business Intelligence',
+    cover: midiaBrightLearnCover,
+    description: 'Projeto em grupo da disciplina de Análise de Dados e Big Data: da limpeza de uma base de 820 matrículas a um dashboard no Looker Studio e a uma recomendação de negócio para reduzir a evasão de alunos.',
+    year: '2026',
+    links: [
+      { texto: 'Site do projeto', url: 'https://brightlearn.inspira.dev.br' },
+    ],
+    gallery: [
+      { media: midiaBrightLearn1, link: '' },
+      { media: midiaBrightLearn2, link: '' },
+      { media: midiaBrightLearn3, link: '' },
+      { media: midiaBrightLearn4, link: '' },
+      { media: midiaBrightLearn5, link: '' },
+      { media: midiaBrightLearn6, link: '' },
+      { media: midiaBrightLearn7, link: '' },
+      { media: midiaBrightLearn8, link: '' },
+      { media: midiaBrightLearn9, link: '' },
+    ],
+    content: `
+    Projeto desenvolvido em grupo na graduação, na disciplina de Análise de Dados e Big Data, a partir da base da BrightLearn, uma plataforma de cursos online criada para o exercício. A pergunta que guiou o trabalho foi: por que os alunos que demoram para fazer o primeiro acesso evadem mais, e o que a empresa deveria fazer a respeito?
+
+    Percorremos o caminho completo do dado à decisão: limpeza e padronização da base sem excluir nenhuma linha, definição do KPI de taxa de evasão, as quatro análises (descritiva, diagnóstica, preditiva e prescritiva) e um dashboard interativo no Looker Studio, com filtros por categoria, dispositivo e dias até o primeiro acesso.
+
+    O principal achado: até 7 dias sem acessar, a evasão fica entre 35,6% e 37,5%; a partir do 8º dia, salta para 62,9%. Com isso, propusemos uma jornada do primeiro acesso, testada em um piloto de 60 dias com grupo de comparação, metas claras e limitações reconhecidas.
+
+    Além dos números, o projeto foi um exercício de comunicação: gráficos escolhidos para cada pergunta, títulos que já dizem a conclusão e uma apresentação que leva o público da pergunta à recomendação.
+  `,
+    results: [
+      { valor: '62,9%', texto: 'Evasão de quem leva 8 dias ou mais para o primeiro acesso, contra cerca de 37% dos demais.' },
+      { valor: '820', texto: 'Matrículas tratadas e analisadas, sem excluir nenhuma linha.' },
+      { valor: 'Dashboard', texto: 'Painel interativo no Looker Studio, com KPI em destaque, filtros e conclusão no título de cada gráfico.' },
     ],
   },
 ];
