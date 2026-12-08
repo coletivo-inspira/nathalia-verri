@@ -77,6 +77,16 @@ import midiaFantaze12 from '../assets/fantaze-12.jpg';
 import midiaFantaze13 from '../assets/fantaze-13.jpg';
 import midiaFantaze14 from '../assets/fantaze-14.jpg';
 
+import midiaImersaoCover from '../assets/imersao-criativa-cover.jpg';
+import midiaImersao1 from '../assets/imersao-criativa-1.jpg';
+import midiaImersao2 from '../assets/imersao-criativa-2.jpg';
+import midiaImersao3 from '../assets/imersao-criativa-3.jpg';
+import midiaImersao4 from '../assets/imersao-criativa-4.jpg';
+import midiaImersao5 from '../assets/imersao-criativa-5.jpg';
+import midiaImersao6 from '../assets/imersao-criativa-6.jpg';
+import midiaImersao7 from '../assets/imersao-criativa-7.jpg';
+import midiaImersao8 from '../assets/imersao-criativa-8.jpg';
+
 
 export const projects = [
   //Transfacil
@@ -268,6 +278,43 @@ export const projects = [
       { valor: 'Brand', texto: 'Conceito, nome, logo, paleta, tipografia e manual de identidade visual.' },
       { valor: 'Site + 3D', texto: 'Site responsivo no ar com reservas, votação, passaporte, quiz e tour 3D do salão.' },
       { valor: '7 peças', texto: 'Cardápio, passaporte, tag-convite, adesivos, panfleto, cartaz do quiz e QR codes.' },
+    ],
+  },
+  // --- IMERSÃO CRIATIVA (projeto de extensão) ---
+  {
+    id: 'imersao-criativa',
+    title: 'Imersão Criativa: Social Media do Circuito Liberdade',
+    category: 'Social Media & Projeto de Extensão',
+    cover: midiaImersaoCover,
+    description: 'Projeto de extensão da Una Liberdade que mostra tudo o que está rolando no Circuito Liberdade, em BH. No grupo, ajudo a cuidar da rede social: planejamento, criação de posts, acompanhamento de métricas e gestão do perfil.',
+    year: '2026 - Presente',
+    links: [
+      { texto: 'Instagram', url: 'https://www.instagram.com/imersaocriativabh/' },
+      { texto: 'TikTok', url: 'https://www.tiktok.com/@imersaocriativabh' },
+    ],
+    gallery: [
+      { media: midiaImersao1, link: 'https://www.instagram.com/imersaocriativabh/p/DgN6d6UlSQ7/' },
+      { media: midiaImersao2, link: 'https://www.instagram.com/imersaocriativabh/p/DgjDEi1lVWE/' },
+      { media: midiaImersao3, link: 'https://www.instagram.com/imersaocriativabh/p/DgduI2bldmF/' },
+      { media: midiaImersao4, link: 'https://www.instagram.com/imersaocriativabh/p/DgPxCUilcWS/' },
+      { media: midiaImersao5, link: 'https://www.instagram.com/imersaocriativabh/p/DgNa1pZlXD-/' },
+      { media: midiaImersao6, link: 'https://www.instagram.com/imersaocriativabh/p/DgNKaQ8le0H/' },
+      { media: midiaImersao7, link: 'https://www.instagram.com/imersaocriativabh/p/DgLbr2TFdxJ/' },
+      { media: midiaImersao8, link: 'https://www.instagram.com/imersaocriativabh/p/De-ZvVjjsnr/' }
+    ],
+    content: `
+    O Imersão Criativa é um projeto de extensão da Una – Unidade Liberdade, criado para valorizar e divulgar o Circuito Liberdade, conectando o público a histórias, espaços e programações culturais de Belo Horizonte que vão muito além do óbvio.
+
+    Faço parte do grupo que cuida do perfil, atuando como social media: participo do planejamento editorial, da definição de pautas e da criação de posts, carrosséis e reels, além do acompanhamento das métricas para entender o que gera mais alcance e engajamento e ajustar a estratégia.
+
+    O conteúdo passa por museus, teatros, centros culturais, arte urbana e eventos da cidade, como o Teatro Feluma, o Planetário da UFMG, o Minascentro, o CCBB, o Edifício Acaiaca, a Sala Minas Gerais e os murais do CURA, sempre com uma linguagem jovem, visual marcante e foco em transformar cultura em roteiro.
+
+    O perfil também trabalha em parceria com os próprios espaços, marcando e dialogando com instituições como o Circuito Liberdade, fortalecendo a rede cultural da cidade e aproximando os estudantes do mercado de comunicação.
+  `,
+    results: [
+      { valor: '50+', texto: 'Posts, carrosséis e reels publicados sobre a cena cultural de BH.' },
+      { valor: '450+', texto: 'Seguidores conquistados de forma orgânica desde o lançamento, em outubro de 2026.' },
+      { valor: 'Métricas', texto: 'Acompanhamento de alcance e engajamento para orientar o planejamento.' },
     ],
   },
   // --- SEU PROJETO PESSOAL ---
