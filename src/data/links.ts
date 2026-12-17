@@ -58,7 +58,7 @@ export const socialLinks = [
  *  - 'ambos'    -> nos dois (padrão quando `type` é omitido)
  */
 export type CreatorLinkType = 'cupom' | 'parceria' | 'ambos';
-
+ 
 export interface CreatorLink {
     title: string;
     code?: string;
