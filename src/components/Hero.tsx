@@ -1,5 +1,6 @@
-﻿﻿import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import imageDesktop from '../assets/1.jpeg';
 import imageMobile from '../assets/1_1.png';
 
@@ -99,7 +100,7 @@ const Hero = () => {
           {/* Botão */}
           <div className="flex flex-col sm:flex-row gap-4 mt-8 md:mt-12">
             <a
-              href="#about"
+              href="#trabalhos"
               className="
                 px-8 py-4 bg-zinc-900 text-white rounded-full
                 flex items-center justify-center gap-2
@@ -107,9 +108,19 @@ const Hero = () => {
                 w-full sm:w-fit
               "
             >
-              Conheça minha trajetória
+              Ver trabalhos
               <ArrowRight size={18} />
             </a>
+            <Link
+              to="/sobre"
+              className="
+                px-8 py-4 bg-white/50 border border-zinc-200/80 text-zinc-700 rounded-full
+                flex items-center justify-center
+                hover:bg-white hover:border-zinc-300 transition-all duration-300
+                w-full sm:w-fit font-medium"
+            >
+              Conheça minha trajetória
+            </Link>
             {/* <Link
               to="/manual-de-marca"
               className="

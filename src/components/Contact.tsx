@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Mail, Download } from 'lucide-react';
 import { FaInstagram, FaLinkedin } from 'react-icons/fa';
 import curriculoPdf from '../assets/Currículo Nathália Verri.pdf';
@@ -6,7 +6,7 @@ import curriculoPdf from '../assets/Currículo Nathália Verri.pdf';
 const Contact = () => {
   return (
     <section
-      id="contact"
+      id="contato"
       className="relative py-32 px-6 md:px-12 bg-zinc-900 text-white overflow-hidden"
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />

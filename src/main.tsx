@@ -1,4 +1,4 @@
-﻿import { StrictMode, Suspense, lazy } from 'react'
+import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
@@ -13,6 +13,8 @@ const ProjectDetails = lazy(() => import('./pages/ProjectDetails.tsx'));
 const BrandManual = lazy(() => import('./pages/BrandManual.tsx'));
 const MidiaKit = lazy(() => import('./pages/MidiaKit.tsx'));
 const NotFound = lazy(() => import('./pages/NotFound.tsx'));
+const Sobre = lazy(() => import('./pages/Sobre.tsx'));
+const Curriculo = lazy(() => import('./pages/Curriculo.tsx'));
 
 // INICIALIZA O GOOGLE ANALYTICS
 // IMPORTANTE: Substitua "G-XXXXXXXXXX" pelo seu ID de Acompanhamento do Google Analytics 4.
@@ -29,6 +31,8 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           {/* A rota "/" agora vai responder em / */}
           <Route path="/" element={<App />} />
+          <Route path="/sobre" element={<Sobre />} />
+          <Route path="/curriculo" element={<Curriculo />} />
 
           {/* A rota "/parcerias" agora vai responder em /parcerias */}
           <Route path="/nanathsday" element={<BioLink />} />
