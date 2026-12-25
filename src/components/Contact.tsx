@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
-import { Mail, Download } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { FaInstagram, FaLinkedin } from 'react-icons/fa';
-import curriculoPdf from '../assets/Currículo Nathália Verri.pdf';
 
 const Contact = () => {
   return (
@@ -52,27 +51,6 @@ const Contact = () => {
               contatonanathsday@gmail.com
             </motion.a>
 
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href={curriculoPdf}
-              download
-              className="
-                group flex items-center justify-center gap-3
-                px-10 py-5 rounded-full
-                border border-white/15
-                text-white
-                hover:bg-white/10
-                hover:border-white/30
-                transition-all duration-300
-              "
-            >
-              <Download
-                size={20}
-                className="group-hover:translate-y-0.5 transition-transform duration-300"
-              />
-              Download CV
-            </motion.a>
           </div>
 
           <div className="flex justify-center gap-6 mt-16">

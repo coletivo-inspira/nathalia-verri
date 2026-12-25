@@ -1,10 +1,14 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { projects } from '../data/projects';
 
 const ease = [0.16, 1, 0.3, 1] as const;
+
+// Troca automática de projeto
+const AUTOPLAY_MS = 10000; // 10 segundos em cada projeto
+const TICK_MS = 100;
 
 // Paleta das abas — tons da identidade (nude, rosé, taupe, azul acinzentado...)
 const tabColors = [
@@ -29,7 +33,35 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const Experiences = () => {
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
+  const [progress, setProgress] = useState(0); // 0 → 1 dentro dos 10s
+  const [paused, setPaused] = useState(false);
   const total = projects.length;
+
+  // Só conta o tempo quando o carrossel está visível na tela
+  const accordionRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(accordionRef, { amount: 0.3 });
+
+  // A cada 100ms soma o tempo; passou 10s, vai pro próximo (no último, volta pro primeiro)
+  const elapsed = useRef(0);
+  useEffect(() => {
+    if (!inView || paused) return;
+    const id = setInterval(() => {
+      elapsed.current += TICK_MS;
+      if (elapsed.current >= AUTOPLAY_MS) {
+        elapsed.current = 0;
+        setActive((a) => (a + 1) % total);
+      }
+      setProgress(elapsed.current / AUTOPLAY_MS);
+    }, TICK_MS);
+    return () => clearInterval(id);
+  }, [inView, paused, total]);
+
+  // Escolha manual reinicia a contagem
+  const goTo = (index: number) => {
+    elapsed.current = 0;
+    setActive(index);
+    setProgress(0);
+  };
 
   return (
     <section id="trabalhos" className="py-24 md:py-32 px-4 md:px-12 bg-white scroll-mt-16">
@@ -55,7 +87,7 @@ const Experiences = () => {
           </div>
 
           <p className="text-sm text-neutral-500 md:text-right max-w-xs">
-            {pad(total)} projetos · clique em uma aba para explorar
+            {pad(total)} projetos · passam sozinhos a cada 10s, ou clique em uma aba
           </p>
         </motion.div>
 
@@ -65,6 +97,10 @@ const Experiences = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 1.2, ease }}
+          ref={accordionRef}
+          // Pausa enquanto o mouse está em cima (só mouse, pra não travar no celular)
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && setPaused(false)}
           className="flex flex-col md:flex-row gap-2 md:gap-3 h-[820px] md:h-[600px] lg:h-[640px]"
         >
           {projects.map((project, index) => {
@@ -79,12 +115,12 @@ const Experiences = () => {
                 tabIndex={0}
                 aria-expanded={isActive}
                 aria-label={isActive ? `Abrir projeto ${project.title}` : `Ver ${project.title}`}
-                onClick={() => (isActive ? navigate(`/projeto/${project.id}`) : setActive(index))}
+                onClick={() => (isActive ? navigate(`/projeto/${project.id}`) : goTo(index))}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     if (isActive) navigate(`/projeto/${project.id}`);
-                    else setActive(index);
+                    else goTo(index);
                   }
                 }}
                 style={{
@@ -166,6 +202,14 @@ const Experiences = () => {
                     <span className="shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-white text-zinc-900 flex items-center justify-center transition-transform duration-500 group-hover:rotate-45">
                       <ArrowUpRight size={24} strokeWidth={1.5} />
                     </span>
+                  </div>
+
+                  {/* Barra de tempo até o próximo projeto */}
+                  <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/20">
+                    <div
+                      className="h-full bg-white/90 transition-[width] duration-100 ease-linear"
+                      style={{ width: `${isActive ? Math.min(progress, 1) * 100 : 0}%` }}
+                    />
                   </div>
                 </div>
               </div>

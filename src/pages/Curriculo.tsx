@@ -1,12 +1,13 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Download } from 'lucide-react';
+import { ArrowUpRight, Download, LoaderCircle } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import ScrollToTopButton from '../components/ScrollToTopButton';
-import curriculoPdf from '../assets/Currículo Nathália Verri.pdf';
 import {
+  perfil,
   resumo,
   experiencias,
   projetosEAtividades,
@@ -66,6 +67,23 @@ const Entrada = ({ item, grande = true }: { item: ItemCurriculo; grande?: boolea
 );
 
 const Curriculo = () => {
+  const [gerando, setGerando] = useState(false);
+
+  // Gera o PDF na hora com o conteúdo de data/curriculo.ts (sem menu nem rodapé)
+  const baixarPdf = async () => {
+    if (gerando) return;
+    setGerando(true);
+    try {
+      const { baixarCurriculoPdf } = await import('../lib/curriculoPdf');
+      await baixarCurriculoPdf();
+    } catch (err) {
+      console.error('Erro ao gerar o PDF do currículo', err);
+      alert('Não foi possível gerar o PDF agora. Tente novamente.');
+    } finally {
+      setGerando(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#f8f5f2] font-inter text-brand-text">
       <Navbar variant="dark" />
@@ -80,19 +98,34 @@ const Curriculo = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#eaded2] text-zinc-900 text-xs tracking-[0.15em]">
-              currículo
-            </span>
+            <div className="flex items-center justify-between gap-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#eaded2] text-zinc-900 text-xs tracking-[0.15em]">
+                currículo
+              </span>
 
-            <h1 className="font-playfair text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.95] mt-8">
-              Nathália
-              <br />
-              Verri
+              <button
+                onClick={baixarPdf}
+                disabled={gerando}
+                className="
+                  inline-flex items-center gap-2.5 px-5 md:px-6 py-2.5 md:py-3 rounded-full
+                  border border-white/20 text-white text-sm font-medium
+                  hover:bg-white hover:text-zinc-900 hover:border-white
+                  disabled:opacity-60 disabled:cursor-wait
+                  transition-all duration-300
+                "
+              >
+                {gerando ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />}
+                {gerando ? 'Gerando PDF…' : 'Baixar PDF'}
+              </button>
+            </div>
+
+            <h1 className="font-playfair text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.95] mt-8 max-w-4xl">
+              {perfil.nome.split(' ').map((parte, i) => (
+                <span key={i} className="block">{parte}</span>
+              ))}
             </h1>
 
-            <p className="mt-8 text-base md:text-lg text-[#d8c7b8] tracking-wide">
-              Marketing & Comunicação • Social Media • Estratégia de Conteúdo
-            </p>
+            <p className="mt-8 text-base md:text-lg text-[#d8c7b8] tracking-wide">{perfil.titulo}</p>
           </motion.div>
 
           <motion.div
@@ -107,14 +140,6 @@ const Curriculo = () => {
             <div className="max-w-3xl">
               <p className="text-lg md:text-xl leading-relaxed text-zinc-300 font-light">{resumo}</p>
 
-              <a
-                href={curriculoPdf}
-                download
-                className="inline-flex items-center gap-3 mt-10 px-8 py-4 rounded-full bg-white text-zinc-900 font-medium hover:scale-105 transition-transform duration-300"
-              >
-                <Download size={18} />
-                Baixar currículo em PDF
-              </a>
             </div>
           </motion.div>
         </div>

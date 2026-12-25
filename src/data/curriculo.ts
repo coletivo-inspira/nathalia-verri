@@ -1,4 +1,14 @@
 // Conteúdo da página /curriculo — edite aqui para atualizar o currículo.
+// O PDF do botão "Baixar PDF" é gerado na hora a partir destes mesmos dados,
+// então qualquer mudança aqui já aparece na página E no PDF.
+
+export const perfil = {
+  nome: 'Nathália Verri',
+  titulo: 'Marketing & Comunicação • Social Media • Estratégia de Conteúdo',
+  email: 'contatonanathsday@gmail.com',
+  linkedin: 'linkedin.com/in/nathaliaverri',
+  site: 'https://nathaliaverri.inspira.dev.br',
+};
 
 export const resumo =
   'Estudante de Publicidade e Propaganda com formação técnica em Administração, atuando na interseção entre marketing, comercial e comunicação estratégica. Minha experiência reúne prospecção comercial, SDR, relacionamento com clientes, branding, redes sociais e produção de conteúdo, sempre com foco em crescimento de marcas e geração de oportunidades.';
